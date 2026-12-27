@@ -1,0 +1,70 @@
+# Render Blueprint for MiniRAG — Free Tier ($0/month)
+#
+# STACK (only 2 API keys, zero PyTorch, ~68 MB idle RAM):
+# - Embeddings: Gemini REST API (gemini-embedding-001, 768-d)
+# - LLM:        Groq REST API (qwen/qwen3.8-27b)
+# - Storage:    Render Free ephemeral /tmp (upgrade to Starter + /var/data disk for durability)
+#
+# SECRETS TO SET IN RENDER ENVIRONMENT TAB (sync: false):
+# - GEMINI_API_KEY
+# - GROQ_API_KEY
+# - ALLOWED_ORIGINS  (your exact Vercel URL, no trailing slash)
+
+services:
+  - type: web
+    name: minirag-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements-deploy.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/ready
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATA_DIR
+        value: /tmp
+      - key: DATABASE_PATH
+        value: /tmp/minirag.db
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: MAX_DOCUMENTS_PER_WORKSPACE
+        value: "5"
+      - key: MAX_PDF_PAGES
+        value: "200"
+      - key: REQUIRE_WORKSPACE_TOKEN
+        value: "true"
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIM
+        value: "768"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_API_KEY
+        sync: false
+      - key: LLM_REQUEST_TIMEOUT
+        value: "30"
+      - key: LLM_MAX_RETRIES
+        value: "1"
+      - key: RATE_LIMIT_UPLOAD_PER_MIN
+        value: "10"
+      - key: RATE_LIMIT_CHAT_PER_MIN
+        value: "30"
+      - key: RATE_LIMIT_EVAL_PER_MIN
+        value: "10"
+      - key: ALLOWED_ORIGINS
+        sync: false

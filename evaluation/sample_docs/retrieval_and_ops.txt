@@ -1,0 +1,13 @@
+Retrieval, Storage, Citations, and Evaluation Guide
+
+SQLite and Vector Storage
+MiniRAG persists document metadata and chunk records inside SQLite with WAL journal mode and foreign keys enabled. Embeddings are stored atomically as raw float32 BLOBs inside the chunks table so deleting a document cascades automatically to all its chunks and vectors with zero orphaned files. At query time, an in-memory thread-safe NumPy matrix cache avoids deserializing BLOBs on every request.
+
+Manual Cosine Similarity and Hybrid Search
+Cosine similarity is computed manually using NumPy via dot product divided by the product of vector norms, with explicit guards against zero-norm vectors, NaN, and Inf values. MiniRAG supports dense cosine retrieval, a from-scratch pure-Python Okapi BM25 lexical scorer (k1=1.5, b=0.75), and hybrid fusion via Reciprocal Rank Fusion (RRF with k_rrf=60). Hybrid search helps when queries contain exact acronyms, error codes like ERR-409-SHA256, or rare identifiers that dense embeddings sometimes miss.
+
+Citation Validation and Grounding Rules
+Retrieved chunks are labeled sequentially as [C1], [C2], and so on before being inserted into the prompt. If the highest similarity score falls below the configured threshold (default 0.30, calibrated empirically), MiniRAG short-circuits and returns a refusal without calling the LLM. After generation, cited labels are validated strictly against actually retrieved chunk IDs, and any fabricated citation tags are flagged separately in invalid_citations. Importantly, citation validation verifies source-reference integrity only; it does not prove that every generated claim is factually entailed by the cited text.
+
+Deployment Boundaries
+The React frontend deploys to Vercel while the FastAPI backend deploys to Render. Secrets such as GEMINI_API_KEY remain strictly on the backend. Local Ollama (model llama3.2:3b) is intended solely for local development and is never assumed to be available on Render. Because Render free tier uses an ephemeral filesystem, persistent SQLite storage requires either a mounted persistent disk or an external database.

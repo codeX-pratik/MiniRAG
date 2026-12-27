@@ -1,0 +1,13 @@
+[project]
+name = "minirag"
+version = "0.2.0"
+description = "Lightweight full-stack RAG engine implemented from scratch for CPU-first development."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
+markers = [
+    "integration: tests requiring optional external models, services, or heavy dependencies",
+]

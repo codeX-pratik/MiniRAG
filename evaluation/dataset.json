@@ -1,0 +1,105 @@
+{
+  "description": "Manually verified evaluation dataset for MiniRAG (answerable + unanswerable questions).",
+  "documents": [
+    "minirag_architecture.txt",
+    "retrieval_and_ops.txt"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the maximum allowed upload file size in MiniRAG?",
+      "answerable": true,
+      "relevant_docs": ["minirag_architecture.txt"],
+      "expected_keywords": ["20 MB"],
+      "must_contain_any": ["20 MB", "20 megabytes"]
+    },
+    {
+      "id": "q2",
+      "question": "Why does MiniRAG default to 160 words per chunk instead of 500 words?",
+      "answerable": true,
+      "relevant_docs": ["minirag_architecture.txt"],
+      "expected_keywords": ["256", "tokens", "truncates"],
+      "must_contain_any": ["256 WordPiece tokens", "256"]
+    },
+    {
+      "id": "q3",
+      "question": "What embedding dimension does all-MiniLM-L6-v2 produce?",
+      "answerable": true,
+      "relevant_docs": ["minirag_architecture.txt"],
+      "expected_keywords": ["384"],
+      "must_contain_any": ["384-dimensional", "384"]
+    },
+    {
+      "id": "q4",
+      "question": "How are embeddings stored in SQLite to prevent orphan files on delete?",
+      "answerable": true,
+      "relevant_docs": ["retrieval_and_ops.txt"],
+      "expected_keywords": ["float32", "BLOB", "cascade"],
+      "must_contain_any": ["float32 BLOBs", "cascades"]
+    },
+    {
+      "id": "q5",
+      "question": "What parameters does the pure-Python Okapi BM25 scorer use?",
+      "answerable": true,
+      "relevant_docs": ["retrieval_and_ops.txt"],
+      "expected_keywords": ["1.5", "0.75"],
+      "must_contain_any": ["k1=1.5", "b=0.75"]
+    },
+    {
+      "id": "q6",
+      "question": "Which exact error code is mentioned as an example for hybrid search?",
+      "answerable": true,
+      "relevant_docs": ["retrieval_and_ops.txt"],
+      "expected_keywords": ["ERR-409-SHA256"],
+      "must_contain_any": ["ERR-409-SHA256"]
+    },
+    {
+      "id": "q7",
+      "question": "What does citation validation NOT prove?",
+      "answerable": true,
+      "relevant_docs": ["retrieval_and_ops.txt"],
+      "expected_keywords": ["factually", "entailed"],
+      "must_contain_any": ["factually entailed", "source-reference integrity"]
+    },
+    {
+      "id": "q8",
+      "question": "Where are the React frontend and FastAPI backend deployed?",
+      "answerable": true,
+      "relevant_docs": ["retrieval_and_ops.txt"],
+      "expected_keywords": ["Vercel", "Render"],
+      "must_contain_any": ["Vercel", "Render"]
+    },
+    {
+      "id": "q9",
+      "question": "How does MiniRAG handle scanned image-only PDFs?",
+      "answerable": true,
+      "relevant_docs": ["minirag_architecture.txt"],
+      "expected_keywords": ["OCR", "rejected"],
+      "must_contain_any": ["OCR-required", "rejected"]
+    },
+    {
+      "id": "q10",
+      "question": "What is the price of a MiniRAG Enterprise SaaS license?",
+      "answerable": false,
+      "relevant_docs": [],
+      "expected_keywords": [],
+      "must_contain_any": []
+    },
+    {
+      "id": "q11",
+      "question": "Which CUDA version is required to run MiniRAG on NVIDIA H100 GPUs?",
+      "answerable": false,
+      "relevant_docs": [],
+      "expected_keywords": [],
+      "must_contain_any": []
+    },
+    {
+      "id": "q12",
+      "question": "What is the capital city of Brazil?",
+      "answerable": false,
+      "relevant_docs": [],
+      "expected_keywords": [],
+      "must_contain_any": []
+    }
+  ]
+}

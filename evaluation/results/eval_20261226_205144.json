@@ -1,0 +1,856 @@
+[
+  {
+    "experiment": "dense_w160_o32",
+    "timestamp_utc": "2026-12-26T20:51:43.893434+00:00",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "retrieval_mode": "dense",
+    "chunk_size_words": 160,
+    "overlap_words": 32,
+    "top_k": 3,
+    "threshold": 0.25,
+    "total_chunks": 5,
+    "precision_at_k": 0.5556,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "evidence_hit_rate": 1.0,
+    "refusal_accuracy": 0.6667,
+    "retrieval_latency_p50_ms": 0.133,
+    "retrieval_latency_p95_ms": 0.304,
+    "embedding_latency_p50_ms": 7.89,
+    "per_question": [
+      {
+        "id": "q1",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.521146,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.488
+      },
+      {
+        "id": "q2",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.630555,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.133
+      },
+      {
+        "id": "q3",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.400214,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.139
+      },
+      {
+        "id": "q4",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.345047,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.132
+      },
+      {
+        "id": "q5",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.277105,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.153
+      },
+      {
+        "id": "q6",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.403584,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.132
+      },
+      {
+        "id": "q7",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.532253,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.131
+      },
+      {
+        "id": "q8",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.549901,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.126
+      },
+      {
+        "id": "q9",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.634696,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.143
+      },
+      {
+        "id": "q10",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.106
+      },
+      {
+        "id": "q11",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.380249,
+        "correctly_refused": false,
+        "retrieval_ms": 0.135
+      },
+      {
+        "id": "q12",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.094
+      }
+    ]
+  },
+  {
+    "experiment": "bm25_w160_o32",
+    "timestamp_utc": "2026-12-26T20:51:44.028517+00:00",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "retrieval_mode": "bm25",
+    "chunk_size_words": 160,
+    "overlap_words": 32,
+    "top_k": 3,
+    "threshold": 0.0,
+    "total_chunks": 5,
+    "precision_at_k": 0.5926,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "evidence_hit_rate": 1.0,
+    "refusal_accuracy": 0.3333,
+    "retrieval_latency_p50_ms": 0.294,
+    "retrieval_latency_p95_ms": 0.753,
+    "embedding_latency_p50_ms": 0.0,
+    "per_question": [
+      {
+        "id": "q1",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 5.544239,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.949
+      },
+      {
+        "id": "q2",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 5.179963,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.593
+      },
+      {
+        "id": "q3",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 6.734664,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.348
+      },
+      {
+        "id": "q4",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 3.594683,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.305
+      },
+      {
+        "id": "q5",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 6.067576,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.295
+      },
+      {
+        "id": "q6",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 3.950867,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.296
+      },
+      {
+        "id": "q7",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 8.118299,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.294
+      },
+      {
+        "id": "q8",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 4.945644,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.28
+      },
+      {
+        "id": "q9",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 5.059727,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.277
+      },
+      {
+        "id": "q10",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.460609,
+        "correctly_refused": false,
+        "retrieval_ms": 0.269
+      },
+      {
+        "id": "q11",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 3.025392,
+        "correctly_refused": false,
+        "retrieval_ms": 0.269
+      },
+      {
+        "id": "q12",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.254
+      }
+    ]
+  },
+  {
+    "experiment": "hybrid_w160_o32",
+    "timestamp_utc": "2026-12-26T20:51:44.280282+00:00",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "retrieval_mode": "hybrid",
+    "chunk_size_words": 160,
+    "overlap_words": 32,
+    "top_k": 3,
+    "threshold": 0.25,
+    "total_chunks": 5,
+    "precision_at_k": 0.6296,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "evidence_hit_rate": 1.0,
+    "refusal_accuracy": 0.3333,
+    "retrieval_latency_p50_ms": 0.609,
+    "retrieval_latency_p95_ms": 0.928,
+    "embedding_latency_p50_ms": 9.296,
+    "per_question": [
+      {
+        "id": "q1",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 1.113
+      },
+      {
+        "id": "q2",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032522,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.769
+      },
+      {
+        "id": "q3",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.777
+      },
+      {
+        "id": "q4",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.761
+      },
+      {
+        "id": "q5",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032522,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.516
+      },
+      {
+        "id": "q6",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.482
+      },
+      {
+        "id": "q7",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.489
+      },
+      {
+        "id": "q8",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.507
+      },
+      {
+        "id": "q9",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.561
+      },
+      {
+        "id": "q10",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.016393,
+        "correctly_refused": false,
+        "retrieval_ms": 0.488
+      },
+      {
+        "id": "q11",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "correctly_refused": false,
+        "retrieval_ms": 0.753
+      },
+      {
+        "id": "q12",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.657
+      }
+    ]
+  },
+  {
+    "experiment": "dense_w500_o100",
+    "timestamp_utc": "2026-12-26T20:51:44.493488+00:00",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "retrieval_mode": "dense",
+    "chunk_size_words": 500,
+    "overlap_words": 100,
+    "top_k": 3,
+    "threshold": 0.25,
+    "total_chunks": 2,
+    "precision_at_k": 0.2222,
+    "recall_at_k": 0.6667,
+    "mrr": 0.6667,
+    "evidence_hit_rate": 0.6667,
+    "refusal_accuracy": 0.6667,
+    "retrieval_latency_p50_ms": 0.172,
+    "retrieval_latency_p95_ms": 0.324,
+    "embedding_latency_p50_ms": 11.131,
+    "per_question": [
+      {
+        "id": "q1",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.563967,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.474
+      },
+      {
+        "id": "q2",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.68422,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.179
+      },
+      {
+        "id": "q3",
+        "answerable": true,
+        "retrieved_docs": [],
+        "top_score": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "evidence_hit": false,
+        "retrieval_ms": 0.135
+      },
+      {
+        "id": "q4",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.340238,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.171
+      },
+      {
+        "id": "q5",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.250612,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.19
+      },
+      {
+        "id": "q6",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.403782,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.202
+      },
+      {
+        "id": "q7",
+        "answerable": true,
+        "retrieved_docs": [],
+        "top_score": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "evidence_hit": false,
+        "retrieval_ms": 0.192
+      },
+      {
+        "id": "q8",
+        "answerable": true,
+        "retrieved_docs": [],
+        "top_score": null,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "evidence_hit": false,
+        "retrieval_ms": 0.084
+      },
+      {
+        "id": "q9",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.648559,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.142
+      },
+      {
+        "id": "q10",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.165
+      },
+      {
+        "id": "q11",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.392137,
+        "correctly_refused": false,
+        "retrieval_ms": 0.151
+      },
+      {
+        "id": "q12",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.174
+      }
+    ]
+  },
+  {
+    "experiment": "hybrid_w80_o16",
+    "timestamp_utc": "2026-12-26T20:51:44.769041+00:00",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "retrieval_mode": "hybrid",
+    "chunk_size_words": 80,
+    "overlap_words": 16,
+    "top_k": 3,
+    "threshold": 0.25,
+    "total_chunks": 10,
+    "precision_at_k": 0.8148,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "evidence_hit_rate": 1.0,
+    "refusal_accuracy": 0.3333,
+    "retrieval_latency_p50_ms": 0.664,
+    "retrieval_latency_p95_ms": 0.945,
+    "embedding_latency_p50_ms": 8.046,
+    "per_question": [
+      {
+        "id": "q1",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 1.082
+      },
+      {
+        "id": "q2",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.67
+      },
+      {
+        "id": "q3",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032266,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.829
+      },
+      {
+        "id": "q4",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.833
+      },
+      {
+        "id": "q5",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032522,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.774
+      },
+      {
+        "id": "q6",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.538
+      },
+      {
+        "id": "q7",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.542
+      },
+      {
+        "id": "q8",
+        "answerable": true,
+        "retrieved_docs": [
+          "retrieval_and_ops.txt",
+          "retrieval_and_ops.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.664
+      },
+      {
+        "id": "q9",
+        "answerable": true,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "evidence_hit": true,
+        "retrieval_ms": 0.664
+      },
+      {
+        "id": "q10",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "correctly_refused": false,
+        "retrieval_ms": 0.547
+      },
+      {
+        "id": "q11",
+        "answerable": false,
+        "retrieved_docs": [
+          "minirag_architecture.txt",
+          "minirag_architecture.txt",
+          "minirag_architecture.txt"
+        ],
+        "top_score": 0.032787,
+        "correctly_refused": false,
+        "retrieval_ms": 0.517
+      },
+      {
+        "id": "q12",
+        "answerable": false,
+        "retrieved_docs": [],
+        "top_score": null,
+        "correctly_refused": true,
+        "retrieval_ms": 0.585
+      }
+    ]
+  }
+]

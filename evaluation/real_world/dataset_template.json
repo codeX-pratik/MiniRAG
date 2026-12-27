@@ -1,0 +1,39 @@
+{
+  "description": "Template for the real-world benchmark (replace with 5-10 genuine PDFs and 50-100 manually verified questions).",
+  "documents": [
+    "replace_with_real_paper_1.pdf",
+    "replace_with_real_manual_2.pdf"
+  ],
+  "questions": [
+    {
+      "id": "rw_001",
+      "difficulty": "easy",
+      "question": "Replace with a factual question answerable from a single page.",
+      "answerable": true,
+      "relevant_docs": ["replace_with_real_paper_1.pdf"],
+      "expected_pages": [1],
+      "expected_keywords": ["key term 1", "key term 2"],
+      "must_contain_any": ["exact evidence phrase"]
+    },
+    {
+      "id": "rw_002",
+      "difficulty": "hard",
+      "question": "Replace with a question containing an exact acronym, equation name, or code.",
+      "answerable": true,
+      "relevant_docs": ["replace_with_real_manual_2.pdf"],
+      "expected_pages": [4, 5],
+      "expected_keywords": ["EXACT-CODE"],
+      "must_contain_any": ["EXACT-CODE"]
+    },
+    {
+      "id": "rw_003",
+      "difficulty": "unanswerable",
+      "question": "Replace with a plausible question NOT answered anywhere in the PDFs.",
+      "answerable": false,
+      "relevant_docs": [],
+      "expected_pages": [],
+      "expected_keywords": [],
+      "must_contain_any": []
+    }
+  ]
+}

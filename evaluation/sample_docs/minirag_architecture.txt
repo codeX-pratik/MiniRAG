@@ -1,0 +1,13 @@
+MiniRAG Core Architecture Overview
+
+MiniRAG is a lightweight Retrieval-Augmented Generation engine built from scratch in Python without LangChain, LlamaIndex, ChromaDB, or FAISS. It is designed for CPU-first Windows laptops such as an Intel Core i5-1240P with 24 GB RAM and no dedicated CUDA GPU.
+
+Document Processing and Chunking
+Uploaded PDF and TXT files are validated for file extension, maximum upload size of 20 MB, and PDF magic bytes (%PDF-). Scanned image-only PDFs with no embedded text layer are detected explicitly and rejected with an OCR-required error message. Every document receives a SHA-256 hash to prevent duplicate ingestion.
+
+Text cleaning removes control characters, collapses excess horizontal whitespace, repairs hyphenated line breaks such as retrie-val into retrieval, and removes repeated headers or footers across multi-page PDFs.
+
+The chunking engine splits text by word count with configurable size and overlap. Although the original draft specified 500-word chunks, all-MiniLM-L6-v2 truncates inputs beyond 256 WordPiece tokens. MiniRAG therefore defaults to 160 words with 32 words of overlap so chunks fit safely within the embedding model's context window. Each chunk records page_start, page_end, character offsets, word count, estimated tokens, and a normalized SHA-256 chunk_hash to block duplicate chunks.
+
+Embedding Strategy
+MiniRAG uses sentence-transformers with all-MiniLM-L6-v2 to generate 384-dimensional L2-normalized float32 embeddings on CPU. Vectors are computed in configurable batches and queries are embedded with the same model. Because PyTorch can exceed Render's 512 MB free-tier memory limit, MiniRAG provides a pluggable EmbeddingProvider abstraction supporting hosted Gemini embeddings during lightweight cloud deployment. Stored vectors record both embedding_model and embedding_dim so incompatible models can never be mixed.
