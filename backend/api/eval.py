@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Literal
 
+import numpy as np
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 
 from backend.api.deps import check_rate_limit, get_eval_store, get_service, resolve_workspace_id
+from backend.core.embeddings import EmbeddingProvider
 from backend.core.eval_generator import generate_draft_questions
 from backend.core.eval_runner import (
     run_end_to_end_evaluation,
@@ -99,12 +101,40 @@ def run_stage2_retrieval(
             detail="Add and approve at least one evaluation question before running.",
         )
 
+    class _CachedQueryEmbedder(EmbeddingProvider):
+        """Reuses query vectors across configs in one Stage 2 comparison batch."""
+
+        def __init__(self, inner: EmbeddingProvider) -> None:
+            self._inner = inner
+            self._query_cache: dict[str, np.ndarray] = {}
+
+        @property
+        def model_name(self) -> str:
+            return self._inner.model_name
+
+        @property
+        def dimension(self) -> int:
+            return self._inner.dimension
+
+        def embed_texts(self, texts: list[str]) -> np.ndarray:
+            return self._inner.embed_texts(texts)
+
+        def embed_query(self, query: str) -> np.ndarray:
+            key = query.strip()
+            cached = self._query_cache.get(key)
+            if cached is not None:
+                return cached
+            vec = self._inner.embed_query(query)
+            self._query_cache[key] = vec
+            return vec
+
+    cached_embedder = _CachedQueryEmbedder(service.embedder)
     runs: list[EvalRunDetail] = []
     try:
         for cfg in payload.configs:
             detail = run_retrieval_evaluation(
                 store=service.store,
-                embedder=service.embedder,
+                embedder=cached_embedder,
                 questions=questions,
                 config=cfg,
                 document_ids=payload.document_ids,

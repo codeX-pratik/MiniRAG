@@ -472,3 +472,47 @@ class TestGeminiEmbeddingProvider:
         qvec = provider.embed_query("query text")
         assert qvec.shape == (768,)
         assert np.isclose(np.linalg.norm(qvec), 1.0)
+
+    def test_gemini_embedding_retries_on_429(self, monkeypatch) -> None:
+        import numpy as np
+
+        attempts = 0
+
+        class FakeResp:
+            def __init__(self, code: int) -> None:
+                self.status_code = code
+                self.headers = {"retry-after": "0"} if code == 429 else {}
+
+            def raise_for_status(self) -> None:
+                if self.status_code >= 400:
+                    req = httpx.Request(
+                        "POST",
+                        "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents",
+                    )
+                    raise httpx.HTTPStatusError("Rate limited", request=req, response=self)
+
+            def json(self) -> dict:
+                return {"embeddings": [{"values": [1.0] + [0.0] * 767}]}
+
+        class FakeClient:
+            def __init__(self, timeout: float) -> None:
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+            def post(self, *args, **kwargs):
+                nonlocal attempts
+                attempts += 1
+                return FakeResp(429 if attempts == 1 else 200)
+
+        monkeypatch.setattr(httpx, "Client", FakeClient)
+        monkeypatch.setattr("backend.core.embeddings.time.sleep", lambda _: None)
+        provider = GeminiEmbeddingProvider(api_key="gem_secret_test", dimension=768, max_retries=2)
+        qvec = provider.embed_query("retry test")
+        assert attempts == 2
+        assert qvec.shape == (768,)
+        assert np.isclose(np.linalg.norm(qvec), 1.0)

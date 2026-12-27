@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import time
 from abc import ABC, abstractmethod
 from pathlib import Path
 
@@ -103,6 +104,7 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
         dimension: int = 768,
         batch_size: int = 32,
         timeout_seconds: float = 30.0,
+        max_retries: int = 3,
     ) -> None:
         if not api_key:
             raise ProviderError("GEMINI_API_KEY is required when EMBEDDING_PROVIDER=gemini.")
@@ -111,6 +113,7 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
         self._dimension = dimension
         self._batch_size = batch_size
         self._timeout = timeout_seconds
+        self._max_retries = max(0, max_retries)
 
     @property
     def model_name(self) -> str:
@@ -141,18 +144,55 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
                         for text in batch
                     ]
                 }
-                try:
-                    response = client.post(endpoint, headers=headers, json=payload)
-                    response.raise_for_status()
-                except httpx.HTTPStatusError as exc:
-                    raise ProviderError(
-                        f"Gemini embedding API error HTTP {exc.response.status_code} "
-                        f"(model={self._model_name})."
-                    ) from exc
-                except httpx.HTTPError as exc:
-                    raise ProviderError(
-                        f"Gemini embedding request failed: {exc.__class__.__name__}"
-                    ) from exc
+                total_attempts = 1 + self._max_retries
+                for attempt in range(total_attempts):
+                    try:
+                        response = client.post(endpoint, headers=headers, json=payload)
+                        response.raise_for_status()
+                        break
+                    except httpx.HTTPStatusError as exc:
+                        code = exc.response.status_code
+                        retryable = code == 429 or code >= 500
+                        if retryable and attempt + 1 < total_attempts:
+                            retry_after = exc.response.headers.get("retry-after")
+                            try:
+                                delay = min(10.0, max(1.0, float(retry_after))) if retry_after else min(10.0, 2.0 * (2**attempt))
+                            except ValueError:
+                                delay = min(10.0, 2.0 * (2**attempt))
+                            logger.warning(
+                                "Retrying Gemini embeddings model=%s http=%d attempt=%d/%d delay=%.1fs",
+                                self._model_name,
+                                code,
+                                attempt + 1,
+                                total_attempts,
+                                delay,
+                            )
+                            time.sleep(delay)
+                            continue
+                        hint = (
+                            " (free-tier rate limit reached; wait ~30-60s and retry)"
+                            if code == 429
+                            else ""
+                        )
+                        raise ProviderError(
+                            f"Gemini embedding API error HTTP {code} (model={self._model_name}){hint}."
+                        ) from exc
+                    except httpx.HTTPError as exc:
+                        if attempt + 1 < total_attempts:
+                            delay = min(10.0, 2.0 * (2**attempt))
+                            logger.warning(
+                                "Retrying Gemini embeddings model=%s error=%s attempt=%d/%d delay=%.1fs",
+                                self._model_name,
+                                exc.__class__.__name__,
+                                attempt + 1,
+                                total_attempts,
+                                delay,
+                            )
+                            time.sleep(delay)
+                            continue
+                        raise ProviderError(
+                            f"Gemini embedding request failed: {exc.__class__.__name__}"
+                        ) from exc
 
                 data = response.json()
                 embeddings = data.get("embeddings")

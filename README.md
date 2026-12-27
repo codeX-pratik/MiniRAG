@@ -85,7 +85,7 @@ MiniRAG/
 │   ├── run_eval.py                # Runs retrieval experiments -> JSON & CSV
 │   └── results/                   # Saved real all-MiniLM-L6-v2 benchmark run
 ├── frontend/                      # React + TypeScript + Vite + Tailwind v4 UI
-├── tests/                         # 77 offline pytest unit, API, security & concurrency tests
+├── tests/                         # 78 offline pytest unit, API, security & concurrency tests
 ├── pyproject.toml                 # Project metadata & pytest configuration
 ├── requirements-local.txt         # Local dev deps (adds pytest + sentence-transformers)
 ├── requirements-deploy.txt        # Lightweight runtime deps (no PyTorch, pymupdf <2.0)
@@ -198,7 +198,7 @@ curl -X POST http://127.0.0.1:8000/api/chat \
 
 ## How the Test Suite Works (`tests/`)
 
-MiniRAG runs **77 offline automated tests** (`python -m pytest`) in ~5 seconds with **zero API keys or network calls**. It uses real PyMuPDF, real SQLite, and FastAPI `TestClient` paired with a `DeterministicHashEmbedder` and scripted LLM doubles so code behavior is verified deterministically before hitting live Gemini/Groq APIs.
+MiniRAG runs **78 offline automated tests** (`python -m pytest`) in ~5 seconds with **zero API keys or network calls**. It uses real PyMuPDF, real SQLite, and FastAPI `TestClient` paired with a `DeterministicHashEmbedder` and scripted LLM doubles so code behavior is verified deterministically before hitting live Gemini/Groq APIs.
 
 | Test File | What It Verifies |
 | --- | --- |
