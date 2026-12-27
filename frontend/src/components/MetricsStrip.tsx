@@ -31,9 +31,9 @@ const BASE_METRICS: MetricItem[] = [
       "Each chunk and query is encoded into a 768-dimensional float32 vector via Gemini REST API (or 384-d when running optional local MiniLM benchmarks).",
   },
   {
-    target: 78,
+    target: 79,
     decimals: 0,
-    suffix: "/78",
+    suffix: "/79",
     label: "Automated tests passing",
     sub: "pytest · Python 3.14.11",
     tooltip:

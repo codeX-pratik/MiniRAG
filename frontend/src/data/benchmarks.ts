@@ -230,7 +230,7 @@ export const TECH_STACK = [
   {
     layer: "Frontend & Testing",
     items: "React 19 · TypeScript · Tailwind v4 · pytest",
-    why: "78 offline unit/API/security/concurrency tests with deterministic doubles; zero heavy UI framework bloat.",
+    why: "79 offline unit/API/security/concurrency tests with deterministic doubles; zero heavy UI framework bloat.",
   },
 ];
 

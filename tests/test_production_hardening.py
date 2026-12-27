@@ -516,3 +516,49 @@ class TestGeminiEmbeddingProvider:
         assert attempts == 2
         assert qvec.shape == (768,)
         assert np.isclose(np.linalg.norm(qvec), 1.0)
+
+    def test_eval_reuses_stored_vectors_for_matching_chunk_config(self, tmp_path: Path) -> None:
+        from backend.core.eval_runner import _populate_isolated_store
+        from backend.core.service import MiniRAGService
+        from backend.models import EvalConfigSpec
+
+        class CountingEmbedder(DeterministicHashEmbedder):
+            def __init__(self) -> None:
+                super().__init__(dimension=64)
+                self.embed_calls = 0
+
+            def embed_texts(self, texts: list[str]):
+                self.embed_calls += len(texts)
+                return super().embed_texts(texts)
+
+        db_path = tmp_path / "reuse.db"
+        store = SQLiteVectorStore(db_path)
+        embedder = CountingEmbedder()
+        service = MiniRAGService(
+            settings=Settings(database_path=db_path, upload_dir=tmp_path / "uploads"),
+            store=store,
+            embedder=embedder,
+            llm_provider=ScriptedLLM("groq", "qwen", "ok"),
+        )
+        doc = service.ingest_bytes(b"MiniRAG reuses stored float32 vectors during eval.", "sample.txt")
+        assert embedder.embed_calls > 0
+        embedder.embed_calls = 0
+
+        cfg = EvalConfigSpec(
+            name="hybrid_w160_o32",
+            chunk_size_words=160,
+            overlap_words=32,
+            top_k=3,
+            similarity_threshold=0.25,
+            retrieval_mode="hybrid",
+        )
+        temp_store, total_chunks, _ = _populate_isolated_store(
+            source_store=store,
+            embedder=embedder,
+            docs=[doc],
+            config=cfg,
+        )
+        assert total_chunks >= 1
+        assert embedder.embed_calls == 0
+        temp_store.close()
+        store.close()

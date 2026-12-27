@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import tempfile
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel
 
@@ -83,9 +85,9 @@ def readiness(
     if str(service.store.database_path) != ":memory:":
         try:
             settings.upload_dir.mkdir(parents=True, exist_ok=True)
-            probe = settings.upload_dir / ".ready_probe"
-            probe.write_text("ok", encoding="utf-8")
-            probe.unlink()
+            with tempfile.NamedTemporaryFile(dir=settings.upload_dir, prefix=".ready_", delete=True) as probe:
+                probe.write(b"ok")
+                probe.flush()
             storage_ok = True
         except OSError:
             storage_ok = False

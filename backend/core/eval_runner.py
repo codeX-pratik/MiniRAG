@@ -12,6 +12,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
+
 from backend.config import Settings
 from backend.core.chunker import (
     DEFAULT_MAX_MODEL_TOKENS,
@@ -255,8 +257,18 @@ def _populate_isolated_store(
             continue
 
         new_doc_id = str(uuid.uuid4())
+        reused_vectors: np.ndarray | None = None
         if all(c.chunking_config == target_key for c in existing_chunks):
-            re_chunks = [c.model_copy(update={"document_id": new_doc_id}) for c in existing_chunks]
+            snap_chunks, snap_matrix = source_store.load_search_snapshot(document_ids=[doc.id])
+            if (
+                len(snap_chunks) == len(existing_chunks)
+                and snap_matrix.ndim == 2
+                and snap_matrix.shape[0] == len(existing_chunks)
+            ):
+                re_chunks = [c.model_copy(update={"document_id": new_doc_id}) for c in snap_chunks]
+                reused_vectors = snap_matrix
+            else:
+                re_chunks = [c.model_copy(update={"document_id": new_doc_id}) for c in existing_chunks]
         else:
             pages = reconstruct_pages_from_chunks(existing_chunks)
             if not pages:
@@ -272,7 +284,13 @@ def _populate_isolated_store(
         truncated_chunks += sum(
             1 for c in re_chunks if c.token_estimate > DEFAULT_MAX_MODEL_TOKENS
         )
-        vectors = embedder.embed_texts([c.text for c in re_chunks])
+        if reused_vectors is not None:
+            vectors = reused_vectors
+        elif config.retrieval_mode == "bm25":
+            # BM25 does not use dense vectors; avoid unnecessary embedding API calls.
+            vectors = np.zeros((len(re_chunks), embedder.dimension), dtype=np.float32)
+        else:
+            vectors = embedder.embed_texts([c.text for c in re_chunks])
         record = DocumentRecord(
             id=new_doc_id,
             filename=doc.filename,
